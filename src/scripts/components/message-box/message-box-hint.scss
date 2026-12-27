@@ -1,12 +1,10 @@
-@use "@styles/main";
-
 .h5p-content-calendar-message-box.message-box-hint {
-  background-color: main.$color-hint-message-background;
-  border: 1px solid main.$color-hint-message-border;
+  background-color: var(--h5p-theme-feedback-neutral-third);
+  border: 1px solid var(--h5p-theme-feedback-neutral-main);
   box-sizing: border-box;
-  color: main.$color-hint-message-text;
-  font-size: .8em;
-  padding: .8em;
+  color: var(--h5p-theme-feedback-neutral-secondary);
+  font-size: var(--h5p-theme-font-size-s);
+  padding: var(--h5p-theme-spacing-xs);
 
   .h5p-content-calendar-message-box-message {
     text-align: center;

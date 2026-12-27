@@ -100,7 +100,7 @@ export default class ContentCalendar extends H5P.EventDispatcher {
    * @param {H5P.jQuery} $wrapper Content's container.
    */
   attach($wrapper) {
-    $wrapper.get(0).classList.add('h5p-content-calendar');
+    $wrapper.get(0).classList.add('h5p-content-calendar', 'h5p-theme');
     $wrapper.get(0).appendChild(this.dom);
   }
 
@@ -137,6 +137,7 @@ export default class ContentCalendar extends H5P.EventDispatcher {
       {
         dictionary: this.dictionary,
         globals: this.globals,
+        title: Util.purifyHTML(this.extras?.metadata?.title),
         ...(this.params.headline && { headline: this.params.headline }),
         contents: this.params.contents,
         behaviour: this.params.behaviour,

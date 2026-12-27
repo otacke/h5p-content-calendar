@@ -1,11 +1,22 @@
-@use "@styles/main";
-
 .h5p-content-calendar {
-  background-color: main.$color-background;
-  color: main.$color-text;
+  /* Colors */
+  --color-shadow-light: rgba(166, 166, 166, .2);
+
+  /* Icons */
+  --icon-fontawesome-arrows-rotate: '\f021';
+  --icon-fontawesome-calendar: '\f073';
+  --icon-fontawesome-xmark: '\f00d';
+
+  background-color: var(--h5p-theme-ui-base);
+  color: var(--h5p-theme-text-primary);
+
+  button {
+    font-family: inherit;
+  }
 
   .h5p-content-calendar-main {
     box-sizing: border-box;
+    container: content-calendar / inline-size;
     display: flex;
     flex-direction: column;
     justify-content: center;

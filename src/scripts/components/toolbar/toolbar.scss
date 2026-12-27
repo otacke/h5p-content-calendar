@@ -1,20 +1,15 @@
-@use '@styles/main';
-
-$button-pseudo-size: 1.15rem;
-$button-pseudo-offset: 0.575rem;
-
 .h5p-content-calendar-toolbar-tool-bar {
   align-items: center;
-  background-color: main.$color-background;
-  box-shadow: 10px 10px 30px main.$color-shadow-light;
+  background-color: var(--h5p-theme-ui-base);
+  box-shadow: 10px 10px 30px var(--color-shadow-light);
   box-sizing: border-box;
   display: flex;
   flex-direction: row;
   flex-shrink: 0;
-  font-size: 1.25rem;
-  gap: 1rem;
+  font-size: var(--h5p-theme-font-size-xl);
+  gap: var(--h5p-theme-spacing-s);
   overflow: hidden;
-  padding: 0.5rem;
+  padding: var(--h5p-theme-spacing-xxs);
 
   .toolbar-buttons {
     display: flex;
@@ -24,30 +19,23 @@ $button-pseudo-offset: 0.575rem;
     justify-content: flex-end;
 
     .toolbar-button {
-      color: main.$color-joubelui-button-hover;
       position: relative;
-
-      &.toolbar-button-active {
-        color: main.$color-background;
-      }
 
       &.toolbar-button-reset {
         &.toolbar-button-disabled {
-          background-color: main.$color-background;
-          color: main.$color-disabled;
+          background-color: var(--h5p-theme-ui-base);
+          color: var(--h5p-theme-text-third);
         }
 
         &::before {
-          content: "\f021";
+          content: var(--icon-fontawesome-arrows-rotate);
           font-family: "H5PFontAwesome4", sans-serif;
-          font-size: $button-pseudo-size;
-          height: $button-pseudo-size;
+          font-size: var(--h5p-theme-font-size-xl);
           left: 50%;
-          margin-left: -$button-pseudo-offset;
-          margin-top: -$button-pseudo-offset;
+          line-height: 1;
           position: absolute;
           top: 50%;
-          width: $button-pseudo-size;
+          transform: translate(-50%, -50%);
         }
       }
     }

@@ -1,14 +1,15 @@
-@use "@styles/main";
-
-$content-border-radius: 0.5rem;
-$content-gap: 0.5rem;
+$content-gap: var(--h5p-theme-spacing-xxs);
 
 .h5p-content-calendar-card {
-  --card-padding: 0.5rem;
+  --card-border-width: 0.15rem;
+  --card-padding: var(--h5p-theme-spacing-xxs);
 
-  background-color: #fff;
-  border: 0.15rem solid main.$color-shadow-dark;
-  border-radius: 0.5rem;
+  // Inner radius of the card's border, avoids gaps in the corners
+  --card-content-border-radius: calc(var(--h5p-theme-border-radius-large) - var(--card-border-width));
+
+  background-color: var(--h5p-theme-ui-base);
+  border: var(--card-border-width) solid var(--h5p-theme-stroke-1);
+  border-radius: var(--h5p-theme-border-radius-large);
   box-sizing: border-box;
   display: flex;
   list-style-type: none;
@@ -18,24 +19,32 @@ $content-gap: 0.5rem;
     align-items: inherit;
     background: none;
     border: none;
+    color: inherit;
     display: flex;
     flex-direction: column;
-    font-size: 1rem;
+    font-size: var(--h5p-theme-font-size-m);
     margin: 0;
     padding: 0;
     text-align: left;
     user-select: none;
     width: 100%;
 
+    // Same outline as buttons of H5P.Components
+    &:focus-visible {
+      border-radius: var(--card-content-border-radius);
+      outline: 2px ridge var(--h5p-theme-contrast-cta-white);
+      outline-offset: 2px;
+    }
+
     .h5p-content-calendar-card-label {
-      background-color: main.$color-primary;
-      border-radius: $content-border-radius $content-border-radius 0 0;
-      color: main.$color-background;
+      background-color: var(--h5p-theme-main-cta-base);
+      border-radius: var(--card-content-border-radius) var(--card-content-border-radius) 0 0;
+      color: var(--h5p-theme-contrast-cta);
       flex-grow: 0;
       font-weight: bold;
-      line-height: 1.5rem;
+      line-height: 1.5;
       overflow: hidden;
-      padding: 0.25rem 0.5rem;
+      padding: calc(0.5 * var(--h5p-theme-spacing-xxs)) var(--h5p-theme-spacing-xxs);
       text-align: center;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -45,15 +54,15 @@ $content-gap: 0.5rem;
       max-width: 100%;
 
       &.has-label {
-        margin-top: -$content-gap;
+        margin-top: calc(-1 * #{$content-gap});
       }
 
       &:not(.has-label) {
-        border-radius: $content-border-radius $content-border-radius 0 0;
+        border-radius: var(--card-content-border-radius) var(--card-content-border-radius) 0 0;
       }
 
       &.fixed-ratio {
-        height: calc((var(--card-width, 14rem) - 2 * var(--card-padding, 0.5rem)) / var(--card-image-ratio-width, 16) * var(--card-image-ratio-height, 9));
+        height: calc((var(--card-width, 14rem) - 2 * var(--card-padding)) / var(--card-image-ratio-width, 16) * var(--card-image-ratio-height, 9));
         object-fit: cover;
       }
     }
@@ -67,7 +76,7 @@ $content-gap: 0.5rem;
       -webkit-box-orient: vertical;
 
       &:not(.empty) {
-        margin: 0.5rem 0;
+        margin: var(--h5p-theme-spacing-xxs) 0;
       }
 
       &.empty {
@@ -76,12 +85,13 @@ $content-gap: 0.5rem;
     }
 
     .h5p-content-calendar-card-status {
-      border-top: 1px solid main.$color-shadow-dark;
-      color: main.$color-primary;
+      border-top: 1px solid var(--h5p-theme-stroke-1);
+      color: var(--h5p-theme-main-cta-base);
       font-weight: bold;
-      min-height: 1.5rem;
+      margin-top: auto; // Keep at bottom even if there is no introduction to grow
+      min-height: 1.5em;
       overflow: hidden;
-      padding: 0.5rem 0 0 0;
+      padding: var(--h5p-theme-spacing-xxs) 0 0 0;
       text-align: center;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -93,7 +103,9 @@ $content-gap: 0.5rem;
   }
 
   &.has-padding {
-    padding: var(--card-padding, 0.5rem);
+    --card-content-border-radius: var(--h5p-theme-border-radius-large);
+
+    padding: var(--card-padding);
   }
 
   &:not(.has-padding) {
@@ -101,18 +113,17 @@ $content-gap: 0.5rem;
 
     .h5p-content-calendar-card-content {
       .h5p-content-calendar-card-introduction {
-        padding: 0 var(--card-padding, 0.5rem);
+        padding: 0 var(--card-padding);
       }
     }
   }
 
   &.locked {
-    background-color: #eeeeee;
-    filter: brightness(90%);
+    filter: grayscale(100%);
 
     .h5p-content-calendar-card-content {
       .h5p-content-calendar-card-status {
-        color: #333;
+        color: var(--h5p-theme-text-secondary);
       }
     }
   }
@@ -131,7 +142,7 @@ $content-gap: 0.5rem;
     }
 
     &:hover {
-      border-color: main.$color-primary;
+      border-color: var(--h5p-theme-main-cta-base);
     }
   }
 
@@ -147,8 +158,8 @@ $content-gap: 0.5rem;
     &.no-introduction {
       .h5p-content-calendar-card-content {
         .h5p-content-calendar-card-image {
-          border-bottom-left-radius: $content-border-radius;
-          border-bottom-right-radius: $content-border-radius;
+          border-bottom-left-radius: var(--card-content-border-radius);
+          border-bottom-right-radius: var(--card-content-border-radius);
         }
       }
     }
@@ -156,8 +167,8 @@ $content-gap: 0.5rem;
     &.no-image {
       .h5p-content-calendar-card-content {
         .h5p-content-calendar-card-label {
-          border-bottom-left-radius: $content-border-radius;
-          border-bottom-right-radius: $content-border-radius;
+          border-bottom-left-radius: var(--card-content-border-radius);
+          border-bottom-right-radius: var(--card-content-border-radius);
         }
       }
     }

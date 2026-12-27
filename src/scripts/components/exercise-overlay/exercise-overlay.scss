@@ -1,142 +1,187 @@
-@use "@styles/main";
-
 .h5p-content-calendar-exercise {
+  --exercise-screen-offset: calc(4 * var(--h5p-theme-spacing-s));
+  --button-close-size: max(24px, calc(2.25 * var(--h5p-theme-spacing-s))); // WCAG SC 2.5.8
+  --button-close-offset: calc(0.325 * var(--exercise-screen-offset));
+
   align-items: center;
-  background: rgba(44,44,44,.8);
+  background-color: rgba(44, 44, 44, .8);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
+  grid-area: 1 / 1 / 1 / 1;
   height: 100%;
   left: 0;
+  min-width: 0;
   position: relative;
   top: 0;
-  grid-area: 1 / 1 / 1 / 1;
 
   &.display-none {
     display: none;
   }
 
   .h5p-content-calendar-exercise-content-container {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
-
     box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
     max-width: 1080px;
     width: 100%;
 
     .h5p-content-calendar-exercise-button-close {
-      grid-area: 1 / 1 / 1 / 1;
-      background: #fff;
+      background: var(--h5p-theme-ui-base);
       border: none;
       border-radius: 50%;
-      color: #222;
       cursor: pointer;
-      height: 2.25em;
+      grid-area: 1 / 1 / 1 / 1;
+      height: var(--button-close-size);
       justify-self: end;
-      left: -1.25rem;
+      left: calc(-1 * var(--button-close-offset));
       line-height: 1;
-      padding: 3px;
+      padding: 0;
       position: relative;
-      top: 1.25rem;
+      top: var(--button-close-offset);
       transition: transform .1s ease-in-out;
-      width: 2.25em;
+      width: var(--button-close-size);
 
       &:hover {
         transform: scale(1.25);
       }
 
       &::after {
-        font-family: H5PFontAwesome4, sans-serif;
-        content: "\F00D";
-        border: 1px solid #222;
-        text-align: center;
+        border: 1px solid var(--h5p-theme-text-primary);
         border-radius: 50%;
-        width: 1.5em;
-        height: 1.5em;
-        display: inline-block;
-        line-height: 1.5;
+        color: var(--h5p-theme-text-primary);
+        content: var(--icon-fontawesome-xmark);
+        font-family: "H5PFontAwesome4", sans-serif;
+        height: calc(var(--button-close-size) / 1.5);
+        left: 50%;
+        line-height: calc(var(--button-close-size) / 1.5);
+        position: absolute;
+        text-align: center;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: calc(var(--button-close-size) / 1.5);
+      }
+
+      &:focus-visible {
+        outline: none;
+
+        &::after {
+          outline: 2px ridge var(--h5p-theme-contrast-cta-white);
+          outline-offset: 2px;
+        }
       }
     }
 
     .h5p-content-calendar-exercise-content {
-      grid-area: 1 / 1 / 1 / 1;
-      background-color: #fff;
-      border: 0.75rem solid #fff;
-      border-radius: 0.5rem;
+      --content-outer-padding: var(--h5p-theme-spacing-s);
+      --content-border-radius: var(--h5p-theme-border-radius-large);
+
+      background-color: var(--h5p-theme-ui-base);
+      border-radius: var(--content-border-radius);
       box-sizing: border-box;
-      margin-bottom: 2rem;
-      margin-left: 2rem;
-      margin-top: 2rem;
-      max-width: calc(100% - 4rem);
+      display: flex;
+      flex-direction: column;
+      gap: var(--h5p-theme-spacing-xxs);
+      grid-area: 1 / 1 / 1 / 1;
+      margin: calc(0.5 * var(--exercise-screen-offset));
+      min-width: 0;
+      padding: var(--content-outer-padding);
 
       .h5p-content-calendar-exercise-headline {
-        align-items: center;
-        border-bottom: 1px solid main.$color-shadow-dark;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: row;
-        height: 2rem;
-        padding: 0 0.25rem;
+        // Keep clear of the part of the close button that reaches into the content
+        padding-inline-end: calc(var(--button-close-offset) + var(--button-close-size) - 0.5 * var(--exercise-screen-offset) - var(--content-outer-padding));
 
         .h5p-content-calendar-exercise-headline-text {
-          font-size: 1.25rem;
+          font-size: var(--h5p-theme-font-size-xl);
           font-weight: bold;
+          overflow-wrap: anywhere;
         }
       }
+
       .h5p-content-calendar-exercise-instance-container {
-        height: calc(100% - 1rem);
-        width: calc(100% - 0.25rem);
-
-        .h5p-content-calendar-exercise-instance-wrapper {
-          .h5p-content-calendar-content-instance {
-            box-sizing: border-box;
-            margin-top: 0.75rem;
-
-            .h5p-question-content-calendar-continue {
-              float: right;
-
-              &::before {
-                content: "\f04b";
-              }
-            }
-
-            &.h5p-video {
-              overflow: inherit;
-              height: 100%;
-            }
-
-            &.h5p-interactive-video {
-              overflow: inherit;
-            }
-
-            &.h5p-image-hotspot-question > .h5p-question-content {
-              margin: 0;
-            }
-
-            &.h5p-transcript .h5p-transcript-text-container {
-              margin-left: 0;
-              margin-right: 0;
-            }
-
-            &.h5p-image-slider .h5p-image-slider-progress {
-              padding: 0.5em 0;
-            }
-          }
-
-          .h5p-content-calendar-exercise-instance-continue-button {
-            float: right;
-
-            &::before {
-              content: "\f04b";
-            }
-
-            &.display-none {
-              display: none;
-            }
-          }
-        }
+        width: 100%;
       }
     }
+  }
+
+  .h5p-content-calendar-exercise-instance-wrapper {
+    display: grid;
+    gap: var(--h5p-theme-spacing-xxs);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .h5p-content-calendar-content-instance {
+    box-sizing: border-box;
+    width: 100%;
+
+    &.h5p-video {
+      height: 100%;
+      overflow: inherit;
+    }
+
+    &.h5p-interactive-video {
+      overflow: inherit;
+    }
+
+    &.h5p-advanced-text {
+      p:first-child {
+        margin-top: var(--h5p-theme-spacing-s);
+      }
+
+      p:last-child {
+        margin-bottom: var(--h5p-theme-spacing-s);
+      }
+    }
+
+    &.h5p-memory-game {
+      position: relative;
+
+      .h5p-memory-reset {
+        width: fit-content;
+      }
+    }
+
+    &.h5p-image-hotspot-question > .h5p-question-content {
+      margin: 0;
+    }
+
+    &.h5p-transcript .h5p-transcript-text-container {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    &.h5p-image-slider .h5p-image-slider-progress {
+      padding: var(--h5p-theme-spacing-xxs) 0;
+    }
+  }
+
+  .h5p-content-calendar-exercise-button-container {
+    background-color: var(--h5p-theme-alternative-light);
+    border-radius: 0 0 var(--content-border-radius) var(--content-border-radius);
+    margin-block-end: calc(-1 * var(--content-outer-padding));
+    margin-inline: calc(-1 * var(--content-outer-padding));
+    padding: var(--content-outer-padding);
+
+    .h5p-content-calendar-exercise-instance-continue-button {
+      margin-inline-start: auto;
+      width: fit-content;
+    }
+
+    &.display-none {
+      display: none;
+    }
+  }
+}
+
+@container content-calendar (max-width: 560px) {
+  .h5p-content-calendar-exercise {
+    --exercise-screen-offset: calc(3 * var(--h5p-theme-spacing-s));
+  }
+}
+
+@container content-calendar (max-width: 480px) {
+  .h5p-content-calendar-exercise {
+    --exercise-screen-offset: calc(2 * var(--h5p-theme-spacing-s));
   }
 }

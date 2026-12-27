@@ -1,140 +1,26 @@
-@use '@styles/main';
-
-.media-screen {
-  align-items: center;
-  background: main.$color-background;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  left: 0;
-  padding: 1rem 0 3rem 0;
-  position: relative;
-  top: 0;
-  z-index: 3;
-
+.h5p-content-calendar-media-screen.h5p-theme-cover-page {
   &.display-none {
     display: none;
   }
 
-  &> :not(:first-child) {
-    margin-top: .5rem;
+  .h5p-theme-calendar::before {
+    content: var(--icon-fontawesome-calendar);
+    font-family: "H5PFontAwesome4", sans-serif;
   }
 
-  p {
-    margin: 0 0 .5em;
-  }
-
-  .media-screen-medium {
-    align-items: center;
-    display: flex;
-    height: 15em;
-    justify-content: center;
-    margin: 4.375em 0;
-    position: relative;
-    width: 100%;
-
-    &.display-none {
-      display: none;
-    }
-
-    &.h5p-image > img,
-    &.h5p-video > video,
-    &.h5p-video.h5p-youtube > div:not(.media-screen-bar) {
-      box-shadow: 0.5em 0.25em 3em 0 rgb(0 0 0 / 20%);
-      position: absolute;
-      left: 50%;
-      max-height: 15em;
-      min-width: 20em;
-      top: 50%;
-      transform: translate(-50%, -50%);
-    }
-    &.h5p-image > img {
-      object-fit: contain;
-    }
-
+  .h5p-theme-cover-img {
     &.h5p-image > img,
     &.h5p-video > video {
-      max-width: 85%;
-    }
-
-    &.h5p-video.h5p-youtube > div:not(.media-screen-bar) {
-      max-width: 26.666em;
+      display: block;
+      height: auto;
+      width: 100%;
     }
   }
 
-  .media-screen-bar {
-    background-color: main.$color-primary-10;
-    background-size: cover;
-    height: 70%;
-    width: inherit;
-  }
-
-  .media-screen-image {
-    box-shadow: 10px 4px 47px 0 main.$color-shadow-dark;
-    height: 100%;
-    left: 50%;
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 3;
-  }
-
-  .media-screen-introduction {
-    color: main.$color-text;
-    text-decoration: none solid main.$color-text;
-
-    &.display-none {
-      display: none;
-    }
-  }
-
-  .media-screen-content {
-    width: 80%;
-
-    &.display-none {
-      display: none;
-    }
-  }
-
-  .media-screen-buttons-wrapper {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    width: 90%;
-
-    .media-screen-button {
-      button {
-        background-color: main.$color-primary;
-        background-size: cover;
-        border: 0;
-        border-radius: 3px;
-        color: main.$color-background;
-        cursor: pointer;
-        font-size: 20px;
-        font-weight: 400;
-        padding: 0.5rem 2.5rem;
-        text-align: center;
-        text-decoration: none solid main.$color-background;
-        white-space: nowrap;
-
-        &:hover {
-          background-color: main.$color-primary-90;
-          background-size: cover;
-          cursor: pointer;
-        }
-
-        &:active {
-          background-color: main.$color-primary-95;
-          background-size: cover;
-        }
-
-        &:focus {
-          outline-style: double;
-        }
-      }
+  // Same breakpoint as used by H5P.Components for centering the texts
+  @media (max-width: 576px) {
+    .h5p-theme-button {
+      margin-inline: auto;
     }
   }
 }

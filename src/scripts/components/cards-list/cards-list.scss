@@ -2,9 +2,9 @@
   background-size: cover;
   box-sizing: border-box;
   display: grid;
-  gap: 1rem;
+  gap: var(--h5p-theme-spacing-s);
   grid-template-columns: repeat(auto-fit, var(--card-width, 14rem));
   justify-content: center;
   margin: 0;
-  padding: 1rem;
+  padding: var(--h5p-theme-spacing-s);
 }

@@ -151,37 +151,21 @@ export default class ContentInstance {
       }
     }
 
-    // If using H5P.Question, use its button functions.
-    if (
-      this.instance.registerDomElements &&
-      this.instance.addButton && this.instance.hasButton
-    ) {
-      this.extendsH5PQuestion = true;
+    this.buttonContainer = document.createElement('div');
+    this.buttonContainer.classList.add(
+      'h5p-content-calendar-exercise-button-container', 'display-none',
+    );
 
-      this.instance.addButton(
-        'content-calendar-continue',
-        this.params.dictionary.get('l10n.continue'),
-        () => {
-          this.callbacks.onContinued();
-        },
-        false,
-      );
-    }
-    else {
-      this.continueButton = document.createElement('button');
-      this.continueButton.classList.add(
-        'h5p-joubelui-button',
-        'h5p-content-calendar-exercise-instance-continue-button',
-        'display-none',
-      );
-      this.continueButton.innerText =
-        this.params.dictionary.get('l10n.continue');
-      this.continueButton.addEventListener('click', () => {
+    this.buttonContainer.append(H5P.Components.Button({
+      label: this.params.dictionary.get('l10n.continue'),
+      icon: 'continue',
+      classes: ['h5p-content-calendar-exercise-instance-continue-button'],
+      onClick: () => {
         this.callbacks.onContinued();
-      });
+      },
+    }));
 
-      this.dom.append(this.continueButton);
-    }
+    this.dom.append(this.buttonContainer);
 
     this.isAttached = true;
   }
@@ -225,12 +209,7 @@ export default class ContentInstance {
       this.setState(this.params.globals.get('states').cleared);
     }
 
-    if (this.extendsH5PQuestion) {
-      this.instance.showButton('content-calendar-continue');
-    }
-    else {
-      this.continueButton.classList.remove('display-none');
-    }
+    this.buttonContainer?.classList.remove('display-none');
   }
 
   /**
