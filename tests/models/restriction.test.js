@@ -1,5 +1,6 @@
-import Restriction from '@models/restrictions/restriction';
-import { beforeEach, describe, expect, test } from '@jest/globals';
+import Restriction from '../../src/scripts/models/restrictions/restriction.js';
+import assert from 'node:assert/strict';
+import { beforeEach, describe, test } from 'node:test';
 
 let restriction;
 let currentValue;
@@ -28,16 +29,16 @@ beforeEach(() => {
 
 describe('Main functions', () => {
   test('Nothing set', () => {
-    expect(restriction.targetValue).toBe(undefined);
-    expect(restriction.mode).toBe(Restriction.MODES['EQUAL']);
-    expect(restriction.isMet()).toBe(true);
+    assert.strictEqual(restriction.targetValue, undefined);
+    assert.strictEqual(restriction.mode, Restriction.MODES['EQUAL']);
+    assert.strictEqual(restriction.isMet(), true);
   });
 
   /* setTargetValue() should always set the value */
   test('SetTargetValue', () => {
     testValues.forEach((value) => {
       restriction.setTargetValue(value);
-      expect(restriction.targetValue).toBe(value);
+      assert.strictEqual(restriction.targetValue, value);
     });
   });
 
@@ -45,13 +46,13 @@ describe('Main functions', () => {
   test('SetMode (valid keys)', () => {
     Object.keys(Restriction.MODES).forEach((value) => {
       restriction.setMode(value);
-      expect(restriction.mode).toBe(Restriction.MODES[value]);
+      assert.strictEqual(restriction.mode, Restriction.MODES[value]);
     });
 
     // Should accept any letter case
     Object.keys(Restriction.MODES).forEach((value) => {
       restriction.setMode(value.toLowerCase());
-      expect(restriction.mode).toBe(Restriction.MODES[value]);
+      assert.strictEqual(restriction.mode, Restriction.MODES[value]);
     });
   });
 
@@ -59,7 +60,7 @@ describe('Main functions', () => {
   test('SetMode (valid values)', () => {
     Object.values(Restriction.MODES).forEach((value) => {
       restriction.setMode(value);
-      expect(restriction.mode).toBe(value);
+      assert.strictEqual(restriction.mode, value);
     });
   });
 
@@ -82,7 +83,7 @@ describe('Main functions', () => {
       .forEach((value) => {
         restriction.setMode(value);
 
-        expect(restriction.mode).toBe(originalMode);
+        assert.strictEqual(restriction.mode, originalMode);
       });
   });
 
@@ -149,7 +150,7 @@ describe('Main functions', () => {
               }
             }
 
-            expect(restriction.isMet()).toBe(expected);
+            assert.strictEqual(restriction.isMet(), expected);
           });
         });
       });

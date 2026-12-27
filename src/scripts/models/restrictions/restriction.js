@@ -1,4 +1,4 @@
-import Util from '@services/util.js';
+import Util from '../../services/util.js';
 
 /**
  * Restriction of some kind.

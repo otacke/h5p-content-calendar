@@ -1,6 +1,7 @@
-import Restrictions from '@models/restrictions/restrictions';
-import Restriction from '@models/restrictions/restriction';
-import { beforeEach, describe, expect, test } from '@jest/globals';
+import Restrictions from '../../src/scripts/models/restrictions/restrictions.js';
+import Restriction from '../../src/scripts/models/restrictions/restriction.js';
+import assert from 'node:assert/strict';
+import { beforeEach, describe, test } from 'node:test';
 
 let restrictions;
 let currentValue;
@@ -37,154 +38,154 @@ beforeEach(() => {
 
 describe('Main functions', () => {
   test('No restrictions set', () => {
-    expect(restrictions.mode).toBe(Restrictions.MODES['ALL']);
-    expect(restrictions.areMet()).toBe(true);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ALL']);
+    assert.strictEqual(restrictions.areMet(), true);
   });
 
   test('Add and remove restrictions', () => {
     // Should be ignored due to argument not being an object
     restrictions.add();
-    expect(Object.keys(restrictions.restrictions).length).toBe(0);
+    assert.strictEqual(Object.keys(restrictions.restrictions).length, 0);
 
     // Should be ignored due to argument not being an object
     restrictions.add('123');
-    expect(Object.keys(restrictions.restrictions).length).toBe(0);
+    assert.strictEqual(Object.keys(restrictions.restrictions).length, 0);
 
     // Should be added
     restrictions.add(
       { id: 1, targetValue: 1, getCurrentValue: getCurrentValue }
     );
-    expect(Object.keys(restrictions.restrictions).length).toBe(1);
+    assert.strictEqual(Object.keys(restrictions.restrictions).length, 1);
 
     // Should replace existing restriction
     restrictions.add(
       { id: 1, targetValue: 2, getCurrentValue: getCurrentValue }
     );
-    expect(Object.keys(restrictions.restrictions).length).toBe(1);
-    expect(restrictions.restrictions[1].targetValue).toBe(2);
+    assert.strictEqual(Object.keys(restrictions.restrictions).length, 1);
+    assert.strictEqual(restrictions.restrictions[1].targetValue, 2);
 
     // Should add another restriction
     restrictions.add(
       { id: 2, targetValue: 1, getCurrentValue: getCurrentValue }
     );
-    expect(Object.keys(restrictions.restrictions).length).toBe(2);
+    assert.strictEqual(Object.keys(restrictions.restrictions).length, 2);
 
     // Should add another restriction, yet without config yet
     restrictions.add(
       { id: 3 }
     );
-    expect(Object.keys(restrictions.restrictions).length).toBe(3);
+    assert.strictEqual(Object.keys(restrictions.restrictions).length, 3);
 
     // Should be ignored to to missing id
     restrictions.remove();
-    expect(Object.keys(restrictions.restrictions).length).toBe(3);
+    assert.strictEqual(Object.keys(restrictions.restrictions).length, 3);
 
     // Should remove restriction with id 2
     restrictions.remove(2);
-    expect(Object.keys(restrictions.restrictions)).toStrictEqual(['1', '3']);
+    assert.deepStrictEqual(Object.keys(restrictions.restrictions), ['1', '3']);
 
     // Should remove restriction with id 1
     restrictions.remove(1);
-    expect(Object.keys(restrictions.restrictions)).toStrictEqual(['3']);
+    assert.deepStrictEqual(Object.keys(restrictions.restrictions), ['3']);
   });
 
   test('Set mode', () => {
-    expect(restrictions.mode).toBe(1);
+    assert.strictEqual(restrictions.mode, 1);
 
     // Should be ignored due to missing argument
     restrictions.setMode();
-    expect(restrictions.mode).toBe(Restrictions.MODES['ALL']);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ALL']);
 
     // Should set the mode to ANY by value
     restrictions.setMode(0);
-    expect(restrictions.mode).toBe(Restrictions.MODES['ANY']);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ANY']);
 
     // Should be ignored as -1 is not a legal value
     restrictions.setMode(-1);
-    expect(restrictions.mode).toBe(Restrictions.MODES['ANY']);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ANY']);
 
     // Should set the mode to ALL by value
     restrictions.setMode(Restrictions.MODES['ALL']);
-    expect(restrictions.mode).toBe(Restrictions.MODES['ALL']);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ALL']);
 
     // Should set the mode to ANY by value
     restrictions.setMode(Restrictions.MODES['ANY']);
-    expect(restrictions.mode).toBe(Restrictions.MODES['ANY']);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ANY']);
 
     // Should set the mode to ALL by key
     restrictions.setMode('ALL');
-    expect(restrictions.mode).toBe(Restrictions.MODES['ALL']);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ALL']);
 
     // Should set the mode to ANY by key
     restrictions.setMode('ANY');
-    expect(restrictions.mode).toBe(Restrictions.MODES['ANY']);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ANY']);
 
     // Should set the mode to ALL by key (ignoring case)
     restrictions.setMode('all');
-    expect(restrictions.mode).toBe(Restrictions.MODES['ALL']);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ALL']);
 
     // Should set the mode to ANY by key (ignoring case)
     restrictions.setMode('any');
-    expect(restrictions.mode).toBe(Restrictions.MODES['ANY']);
+    assert.strictEqual(restrictions.mode, Restrictions.MODES['ANY']);
   });
 });
 
 describe('Test meeting restrictions', () => {
   test('ALL, 1 restriction', () => {
     restrictions.setMode(Restrictions.MODES['ALL']);
-    expect(restrictions.areMet()).toBe(true);
+    assert.strictEqual(restrictions.areMet(), true);
 
     const targetValue = 1;
     restrictions.add(
       { id: 1, targetValue: targetValue, getCurrentValue: getCurrentValue }
     );
-    expect(restrictions.areMet()).toBe(currentValue === targetValue);
+    assert.strictEqual(restrictions.areMet(), currentValue === targetValue);
 
     [-1, 0, 1, '1'].forEach((value) => {
       currentValue = value;
-      expect(restrictions.areMet()).toBe(currentValue === targetValue);
+      assert.strictEqual(restrictions.areMet(), currentValue === targetValue);
     });
   });
 
   test('ANY, 1 restriction', () => {
     restrictions.setMode(Restrictions.MODES['ANY']);
-    expect(restrictions.areMet()).toBe(true);
+    assert.strictEqual(restrictions.areMet(), true);
 
     const targetValue = 1;
     restrictions.add(
       { id: 1, targetValue: targetValue, getCurrentValue: getCurrentValue }
     );
-    expect(restrictions.areMet()).toBe(currentValue === targetValue);
+    assert.strictEqual(restrictions.areMet(), currentValue === targetValue);
 
     [-1, 0, 1, '1'].forEach((value) => {
       currentValue = value;
-      expect(restrictions.areMet()).toBe(currentValue === targetValue);
+      assert.strictEqual(restrictions.areMet(), currentValue === targetValue);
     });
   });
 
   test('ALL, 2 restrictions with EQUAL', () => {
     restrictions.setMode(Restrictions.MODES['ALL']);
-    expect(restrictions.areMet()).toBe(true);
+    assert.strictEqual(restrictions.areMet(), true);
 
     // Introduce restrictions
     const targetValue = 1;
     restrictions.add(
       { id: 1, targetValue: targetValue, getCurrentValue: getCurrentValue }
     );
-    expect(restrictions.areMet()).toBe(false);
+    assert.strictEqual(restrictions.areMet(), false);
 
     const targetValue2 = 2;
     restrictions.add(
       { id: 2, targetValue: targetValue2, getCurrentValue: getCurrentValue2 }
     );
-    expect(restrictions.areMet()).toBe(false);
+    assert.strictEqual(restrictions.areMet(), false);
 
     // restrictions met if all current values match target values
     [-1, 0, 1, '1'].forEach((value1) => {
       [-1, 0, 1, '2'].forEach((value2) => {
         currentValue = value1;
         currentValue2 = value2;
-        expect(restrictions.areMet()).toBe(
+        assert.strictEqual(restrictions.areMet(), 
           currentValue === targetValue && currentValue2 === targetValue2
         );
       });
@@ -193,27 +194,27 @@ describe('Test meeting restrictions', () => {
 
   test('ANY, 2 restrictions with EQUAL', () => {
     restrictions.setMode(Restrictions.MODES['ANY']);
-    expect(restrictions.areMet()).toBe(true);
+    assert.strictEqual(restrictions.areMet(), true);
 
     // Introduce restrictions
     const targetValue = 1;
     restrictions.add(
       { id: 1, targetValue: targetValue, getCurrentValue: getCurrentValue }
     );
-    expect(restrictions.areMet()).toBe(false);
+    assert.strictEqual(restrictions.areMet(), false);
 
     const targetValue2 = 2;
     restrictions.add(
       { id: 2, targetValue: targetValue2, getCurrentValue: getCurrentValue2 }
     );
-    expect(restrictions.areMet()).toBe(false);
+    assert.strictEqual(restrictions.areMet(), false);
 
     // restrictions met if any current value matches target value
     testValues.forEach((value1) => {
       testValues.forEach((value2) => {
         currentValue = value1;
         currentValue2 = value2;
-        expect(restrictions.areMet()).toBe(
+        assert.strictEqual(restrictions.areMet(), 
           currentValue === targetValue || currentValue2 === targetValue2
         );
       });
@@ -255,7 +256,7 @@ describe('Test meeting restrictions', () => {
               false
             );
 
-          expect(restrictions.areMet()).toBe(expected);
+          assert.strictEqual(restrictions.areMet(), expected);
         });
       });
     });
@@ -296,7 +297,7 @@ describe('Test meeting restrictions', () => {
               false
             );
 
-          expect(restrictions.areMet()).toBe(expected);
+          assert.strictEqual(restrictions.areMet(), expected);
         });
       });
     });
