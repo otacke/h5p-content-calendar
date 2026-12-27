@@ -2,7 +2,7 @@
   "title": "Content Calendar",
   "description": "Present H5P exercises in a calendar-like fashion.",
   "majorVersion": 1,
-  "minorVersion": 2,
+  "minorVersion": 3,
   "patchVersion": 0,
   "runnable": 1,
   "author": "Oliver Tacke",
