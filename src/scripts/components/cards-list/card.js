@@ -168,7 +168,7 @@ export default class Card {
     this.statusCode =
       `${statusCode.charAt(0).toLocaleUpperCase()}${statusCode.slice(1)}`;
 
-    this.status.innerHTML = this.params.dictionary.get(
+    this.status.innerText = this.params.dictionary.get(
       `l10n.status${this.statusCode}`,
     );
   }

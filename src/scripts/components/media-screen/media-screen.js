@@ -33,7 +33,7 @@ export default class MediaScreen {
 
     // Editor may store markup without any text
     const hasIntroduction =
-      Util.purifyHTML(this.params.introduction).trim() !== '';
+      Util.toPlainText(this.params.introduction).trim() !== '';
 
     this.dom = H5P.Components.CoverPage({
       title: this.params.title,

@@ -137,7 +137,7 @@ export default class ContentCalendar extends H5P.EventDispatcher {
       {
         dictionary: this.dictionary,
         globals: this.globals,
-        title: Util.purifyHTML(this.extras?.metadata?.title),
+        title: Util.toPlainText(this.extras?.metadata?.title),
         ...(this.params.headline && { headline: this.params.headline }),
         contents: this.params.contents,
         behaviour: this.params.behaviour,
